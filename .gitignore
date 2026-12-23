@@ -1,0 +1,13 @@
+.env
+*.env
+!deploy/panel.env.example
+data/
+.venv/
+__pycache__/
+*.py[cod]
+*.sqlite*
+*.db
+.pytest_cache/
+.coverage
+test-results/
+.DS_Store

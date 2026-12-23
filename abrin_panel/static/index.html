@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f6f8fb">
+  <meta name="description" content="پنل اپراتور ابرین؛ مشاهده و مدیریت ارتباطات سازمان">
+  <title>ابرین | پنل اپراتور</title>
+  <link rel="icon" href="/static/abrin-logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/static/app.css">
+  <script defer src="/static/app.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">رفتن به محتوای اصلی</a>
+<section id="login-view" class="login-screen">
+  <div class="login-brand">
+    <img src="/static/abrin-logo.svg" alt="شبکه ابرین آریا" class="login-logo">
+    <div><p class="eyebrow">ABRIN / OPERATOR PANEL</p><h1>جایی که ارتباط<br>جان می‌گیرد.</h1><p class="login-description">دیدی روشن از تماس‌ها، داخلی‌ها و صف‌های سازمان.</p></div>
+    <div class="login-brand-bottom"><span class="signal-mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span>ساخته‌شده برای جریان بی‌وقفهٔ گفتگو</span></div>
+  </div>
+  <div class="login-form-area">
+    <div class="login-form-wrap"><span class="mini-label">مرکز ارتباط سازمانی</span><h2>به ابرین خوش آمدید</h2><p class="muted">با حساب پنل اپراتور وارد شوید.</p>
+      <form id="login-form">
+        <label for="username">نام کاربری</label><input id="username" name="username" dir="ltr" autocomplete="username" minlength="3" maxlength="48" required>
+        <label for="password">رمز عبور</label><input id="password" name="password" type="password" dir="ltr" autocomplete="current-password" maxlength="256" required>
+        <p id="login-error" class="error-text" role="alert"></p><button class="primary wide" type="submit">ورود به پنل <span aria-hidden="true">←</span></button>
+      </form>
+      <button id="demo-login" class="secondary wide" hidden>مشاهدهٔ نسخهٔ نمایشی</button>
+      <p class="login-note">حساب این پنل مستقل از حساب ایزابل است.</p>
+    </div>
+    <footer><a href="https://abrin.co" target="_blank" rel="noopener noreferrer">abrin.co</a><span>نسخهٔ آزمایشی ۰.۱</span></footer>
+  </div>
+</section>
+<div id="app-view" class="app-shell" hidden>
+  <aside class="sidebar" aria-label="ناوبری اصلی">
+    <a class="brand" href="/" aria-label="ابرین، صفحهٔ اصلی"><img src="/static/abrin-logo.svg" alt="شبکه ابرین آریا"></a>
+    <div class="workspace-label"><span class="workspace-icon" data-icon="building"></span><div>مرکز ارتباط ابرین<small>پنل اپراتور سازمانی</small></div><span class="version-tag">۰.۱</span></div>
+    <span class="nav-heading">فضای کار</span>
+    <nav>
+      <button class="nav-item active" data-view="board"><span data-icon="grid"></span>نمای کلی<span class="nav-dot"></span></button>
+      <button class="nav-item" data-view="calls"><span data-icon="phone"></span>ارتباط‌های فعال<span id="nav-call-count" class="nav-count">۰</span></button>
+      <button class="nav-item" data-view="queues"><span data-icon="queue"></span>صف‌های تماس</button>
+      <button class="nav-item" data-view="trunks"><span data-icon="network"></span>ترانک‌ها</button>
+    </nav>
+    <span class="nav-heading">مدیریت</span>
+    <nav>
+      <button class="nav-item" data-view="users" id="users-nav" hidden><span data-icon="users"></span>کاربران و دسترسی</button>
+      <button class="nav-item" data-view="audit" id="audit-nav" hidden><span data-icon="shield"></span>رویدادهای امنیتی</button>
+      <button class="nav-item" id="settings-button"><span data-icon="settings"></span>تنظیمات من</button>
+    </nav>
+    <div class="sidebar-bottom"><div class="support-card"><span data-icon="headset"></span><strong>همراه ارتباط شما</strong><p>پشتیبانی شبکه ابرین</p><a href="tel:01191010350" dir="ltr">011–91010350</a></div><a href="https://abrin.co" target="_blank" rel="noopener noreferrer" class="sidebar-footer">ABRIN NETWORK <span>↗</span></a></div>
+  </aside>
+  <div class="main-shell">
+    <header class="topbar"><div class="breadcrumb"><button id="menu-toggle" class="icon-button mobile-only" aria-label="باز و بسته کردن منو" aria-expanded="false"><span data-icon="menu"></span></button><span>فضای کار</span><span class="slash">/</span><strong id="breadcrumb-title">نمای کلی</strong></div><div class="topbar-actions"><span id="header-date" class="header-date"></span><button id="theme-button" class="icon-button" aria-label="تغییر پوسته"><span data-icon="moon"></span></button><button id="fullscreen-button" class="icon-button" aria-label="نمایش تمام‌صفحه"><span data-icon="expand"></span></button><span class="top-divider"></span><button id="account-button" class="account-button"><span id="avatar" class="avatar">ا</span><span><strong id="account-name"></strong><small id="account-role"></small></span><span data-icon="chevron"></span></button></div></header>
+    <main id="main" tabindex="-1">
+      <div id="demo-banner" class="demo-banner" hidden><span data-icon="info"></span><span>نسخهٔ نمایشی · اطلاعات ساختگی است و هیچ تماس واقعی برقرار نمی‌شود.</span><span class="demo-label">DEMO</span></div>
+      <div id="connection-banner" class="connection-banner" role="status" hidden></div>
+      <div id="capability-banner" class="connection-banner" role="status" hidden>بخشی از اطلاعات داخلی‌ها یا صف‌ها در دسترس نیست. مجوزهای حساب AMI و پروتکل‌های فعال را بررسی کنید.</div>
+      <div class="page-heading"><div><div class="eyebrow"><span class="small-line"></span>ABRIN COMMUNICATIONS</div><h1 id="page-title">نبض ارتباط سازمان</h1><p id="page-subtitle">داخلی‌ها، تماس‌ها و صف‌ها؛ همه در یک نگاه.</p></div><div class="heading-actions"><span id="connection-state" class="connection-state"><i></i><span>در حال اتصال</span></span><button id="refresh-button" class="secondary small"><span data-icon="refresh"></span>به‌روزرسانی</button></div></div>
+      <div id="stats" class="stats-grid"></div>
+      <section id="board-view" class="content-view">
+        <div class="board-layout"><section class="extensions-section panel"><div class="panel-heading"><div class="section-title"><span class="section-symbol" data-icon="grid"></span><h2>داخلی‌های سازمان</h2><span id="extension-count" class="count-badge">۰</span></div><button id="density-button" class="icon-button" aria-label="تغییر تراکم کارت‌ها"><span data-icon="density"></span></button></div>
+          <div class="search-row"><div class="search-field"><span data-icon="search"></span><input id="extension-search" placeholder="جست‌وجوی نام یا شمارهٔ داخلی…" aria-label="جست‌وجوی داخلی"><kbd>/</kbd></div><select id="group-filter" aria-label="انتخاب واحد سازمانی"><option value="">همهٔ واحدها</option></select></div>
+          <div id="state-filters" class="filter-row" role="group" aria-label="فیلتر وضعیت"><button class="filter active" data-state="all">همه</button><button class="filter" data-state="available"><i class="dot available"></i>آماده</button><button class="filter" data-state="busy"><i class="dot busy"></i>در مکالمه</button><button class="filter" data-state="ringing"><i class="dot ringing"></i>در حال زنگ</button><button class="filter" data-state="offline"><i class="dot offline"></i>قطع</button><button class="filter favorite-filter" data-state="favorite"><span data-icon="star"></span>منتخب‌ها</button></div>
+          <div id="extension-grid" class="extension-grid"></div><div class="panel-footer"><span><i class="dot available"></i>وضعیت به‌صورت خودکار به‌روز می‌شود</span><span id="last-updated"></span></div>
+        </section><aside class="board-rail"><section class="panel queue-panel"><div class="panel-heading"><div class="section-title"><span class="section-symbol mint" data-icon="queue"></span><h2>صف‌های تماس</h2></div><button class="text-button" data-view="queues">همه <span>←</span></button></div><div id="queue-summary"></div></section><section class="panel trunk-panel"><div class="panel-heading"><div class="section-title"><span class="section-symbol" data-icon="network"></span><h2>مسیرهای ارتباط</h2></div></div><div id="trunk-summary"></div></section><div class="hint-card"><span data-icon="move"></span><p><strong>انتقال سریع تماس</strong><br>اپراتور مجاز می‌تواند ارتباط فعال را روی داخلی مقصد بکشد و انتقال را تأیید کند.</p></div></aside></div>
+        <section class="panel calls-panel"><div class="panel-heading"><div class="section-title"><span class="section-symbol coral" data-icon="phone"></span><h2>ارتباط‌های فعال</h2><span id="active-count" class="count-badge">۰</span></div><span class="tiny muted">هر ردیف یک کانال تلفنی است</span></div><div id="board-calls" class="table-scroll"></div></section>
+      </section>
+      <section id="calls-view" class="content-view" hidden><section class="panel"><div class="panel-heading"><h2>کانال‌های فعال تلفن</h2><span class="tiny muted">دو طرف یک تماس ممکن است دو کانال داشته باشند.</span></div><div id="all-calls" class="table-scroll"></div></section></section>
+      <section id="queues-view" class="content-view" hidden><div id="queue-cards" class="queue-cards"></div></section>
+      <section id="trunks-view" class="content-view" hidden><section class="panel"><div class="panel-heading"><h2>وضعیت ترانک‌ها</h2><span class="tiny muted">بر پایهٔ وضعیت Endpoint، مستقل از دسترسی اینترنت</span></div><div id="all-trunks"></div></section></section>
+      <section id="users-view" class="content-view" hidden><section class="panel"><div class="panel-heading"><h2>کاربران پنل</h2><button id="add-user" class="primary small"><span data-icon="plus"></span>کاربر جدید</button></div><div id="users-table" class="table-scroll"></div></section></section>
+      <section id="audit-view" class="content-view" hidden><section class="panel"><div class="panel-heading"><h2>ردپای عملیات</h2><span class="tiny muted">آخرین ۱۰۰ رویداد · نگهداری ۹۰ روز</span></div><div id="audit-table" class="table-scroll"></div></section></section>
+      <footer class="main-footer"><span>شبکه ابرین آریا <span class="footer-dot">·</span> جایی که ارتباط جان می‌گیرد</span><span id="mode-footer">OPERATOR PANEL / RC1</span></footer>
+    </main>
+  </div>
+</div>
+<dialog id="modal"><div class="modal-header"><h2 id="modal-title"></h2><button class="icon-button" id="modal-close" aria-label="بستن"><span data-icon="close"></span></button></div><div id="modal-body"></div></dialog>
+<div id="toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>

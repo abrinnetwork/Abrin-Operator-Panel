@@ -1,0 +1,31 @@
+[Unit]
+Description=ABRIN Operator Panel
+After=network.target
+
+[Service]
+Type=simple
+User=abrin-panel
+Group=abrin-panel
+WorkingDirectory=/opt/abrin-operator-panel/app
+EnvironmentFile=/etc/abrin-panel/panel.env
+Environment=PYTHONDONTWRITEBYTECODE=1
+ExecStart=/opt/abrin-operator-panel/venv/bin/uvicorn abrin_panel.app:create_app --factory --host 127.0.0.1 --port 8088 --workers 1 --proxy-headers --forwarded-allow-ips 127.0.0.1 --no-access-log --limit-concurrency 80
+Restart=on-failure
+RestartSec=5
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictSUIDSGID=true
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+CapabilityBoundingSet=
+ReadWritePaths=/var/lib/abrin-panel
+MemoryMax=384M
+TasksMax=100
+
+[Install]
+WantedBy=multi-user.target

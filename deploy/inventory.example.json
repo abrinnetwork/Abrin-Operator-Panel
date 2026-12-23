@@ -1,0 +1,10 @@
+{
+  "extensions": [
+    {"id":"201", "name":"پذیرش", "group":"مدیریت", "technology":"PJSIP"},
+    {"id":"202", "name":"فروش", "group":"فروش", "technology":"PJSIP"},
+    {"id":"203", "name":"پشتیبانی", "group":"پشتیبانی", "technology":"SIP"}
+  ],
+  "trunks": [
+    {"id":"TO-ASIATECH", "name":"آسیاتک"}
+  ]
+}

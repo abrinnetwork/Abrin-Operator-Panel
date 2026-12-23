@@ -1,0 +1,17 @@
+; Append a separate account to Issabel's /etc/asterisk/manager_custom.conf.
+; Do not overwrite that file or reuse Issabel's AMI admin account.
+; Generate a unique secret. Replace permit with the dedicated panel host /32.
+[abrin_panel]
+secret = REPLACE_WITH_A_UNIQUE_RANDOM_SECRET
+deny = 0.0.0.0/0.0.0.0
+permit = 127.0.0.1/255.255.255.255
+read = call,agent,reporting
+; Asterisk's permission names describe action classes. Listing status can
+; require write=reporting even when the panel has no call controls.
+write = reporting
+displayconnects = no
+; For controls after acceptance testing, explicitly extend write:
+; write = reporting,call,originate
+; Do not grant config,command,system,all.
+; Some Asterisk versions require additional classes for specific status actions.
+; Check `manager show command <Action>` locally; do not broaden to all.
