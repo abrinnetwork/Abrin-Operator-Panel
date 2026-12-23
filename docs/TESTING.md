@@ -23,13 +23,17 @@ Coverage of the tests includes:
 
 Additional completed checks: Python compilation, `node --check abrin_panel/static/app.js`, `bash -n deploy/install.sh`, example inventory validation, restricted dialplan generation and portable demo generation.
 
+## Browser verification in GitHub Actions
+
+[Workflow run 51432504250](https://github.com/abrinnetwork/Abrin-Operator-Panel/actions/runs/51432504250) completed successfully for commit `c1c36bca15e10ca31a2ae788bbc7d9faa0b825ab`. It passed the 34 backend/security tests and the Chromium smoke test: demo login, extension search and filters, favorites, disabled demo call controls, queue view, dark mode, settings, mobile overflow/navigation and logout. The logout test validates its HTTP response and waits for the login view.
+
+The run retained real screenshots of the rendered synthetic demo: desktop, dark mode, mobile and login. The artifact `abrin-panel-screenshots` is attached to that run with a seven-day retention period. These images show the application UI with synthetic data; they are not generated design mockups or evidence of live PBX operation.
+
 ## Not completed here
 
 **No real Issabel/Asterisk, phone, trunk or production TLS endpoint was available.** Registration changes, queue events, AMI permissions on the exact PBX, blind-transfer behavior, call-control effects, production deployment and load performance require the acceptance checks in [INSTALL.fa.md](INSTALL.fa.md).
 
-**Browser smoke/visual checks were not completed locally.** The installed Chromium launcher pointed to a missing executable, the official Playwright browser download was denied by the environment, and the separate cloud browser could not reach the local development server. Do not treat the included browser script as a passing result. No screenshot is presented as proof of a rendered UI.
-
-The repository includes `tests/browser_smoke.py` and a GitHub Actions workflow for login/demo, filters, favorites, disabled demo controls, queues, dark mode, settings, mobile overflow and logout. Run that workflow in an environment with browser support before release. Its existence does not imply a GitHub CI run has passed or that the repository has already been published.
+Local browser execution was unavailable in the development workspace. Browser verification was therefore completed on the GitHub runner as recorded above. A passing smoke test is not a full accessibility, cross-browser, security or production acceptance audit.
 
 ## Reproduce
 
