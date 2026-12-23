@@ -55,7 +55,10 @@ async def main():
         await page.locator('nav [data-view="calls"]').click()
         assert await page.locator("#calls-view").is_visible()
         await page.locator("#account-button").click()
-        await page.locator("#logout-button").click()
+        async with page.expect_response(lambda r: r.url.endswith('/api/logout') and r.request.method=='POST') as logout_response:
+            await page.locator("#logout-button").click()
+        assert (await logout_response.value).status==200
+        await page.locator("#login-view").wait_for(state="visible")
         assert await page.locator("#login-view").is_visible()
         assert not errors,errors
         await browser.close()

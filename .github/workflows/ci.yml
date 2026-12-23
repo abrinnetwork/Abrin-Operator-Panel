@@ -48,3 +48,11 @@ jobs:
               raise SystemExit('Demo server did not start')
           PY
           python tests/browser_smoke.py
+      - name: Save synthetic UI screenshots
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: abrin-panel-screenshots
+          path: test-results/*.png
+          if-no-files-found: warn
+          retention-days: 7
